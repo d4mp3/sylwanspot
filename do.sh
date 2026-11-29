@@ -30,6 +30,10 @@ start() {
     $DOCKER_COMPOSE up "$@"
 }
 
+restart() {
+    $DOCKER_COMPOSE restart "$@"
+}
+
 stop() {
     $DOCKER_COMPOSE down "$@"
 }

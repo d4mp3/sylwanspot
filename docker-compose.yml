@@ -48,7 +48,7 @@ services:
     <<: *web
     command: python manage.py runserver 0.0.0.0:8000
     ports:
-      - "8000:8000"
+      - "8100:8000"
     depends_on:
       web_migrate:
         condition: service_completed_successfully

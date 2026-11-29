@@ -8,7 +8,10 @@
             Spróbuj ponownie.
         </p>
     {% else %}
-        <p>Użyj poniższego formularza, aby się zalogować:</p>
+        <p>
+            Użyj poniższego formularza, aby się zalogować.
+            Jeśli nie masz konta, <a href="{% url "register" %}">zarejestruj się tutaj</a>.
+        </p>
     {% endif %}
     <div class="login-form">
         <form action="{% url 'login' %}" method="post">

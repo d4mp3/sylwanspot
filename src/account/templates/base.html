@@ -1,9 +1,15 @@
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="pl">
     <head>
+        <meta charset="UTF-8">
+        <meta name="description"
+              content="{% block meta_description %}Bookmarks{% endblock meta_description %}">
+        <meta name="keywords"
+              content="{% block meta_keywords %}bookmarks{% endblock meta_keywords %}">
         <title>
-            {% block title %}{% endblock %}
+            {% block title %}
+            {% endblock title %}
         </title>
         <link href="{% static "css/base.css" %}" rel="stylesheet">
     </head>
@@ -12,7 +18,8 @@
             <span class="logo">Bookmarks</span>
         </div>
         <div id="content">
-            {% block content %}{% endblock %}
+            {% block content %}
+            {% endblock content %}
         </div>
     </body>
 </html>

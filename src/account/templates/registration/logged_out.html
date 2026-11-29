@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}
+    <title>Wylogowano</title>
+{% endblock title %}
+
+{% block content %}
+    <h1>Wylogowano</h1>
+    <p>WZostałeś wylogowany</p>
+    <a href="{% url 'login' %}">Zaloguj się ponownie</a>
+{% endblock content %}

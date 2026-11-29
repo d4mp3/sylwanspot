@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Logowanie{% endblock title %}
+{% block content %}
+    <h1>Logowanie</h1>
+    {% if form.errors %}
+        <p>
+            Nieprawidłowa nazwa użytkownika lub hasło.
+            Spróbuj ponownie.
+        </p>
+    {% else %}
+        <p>Użyj poniższego formularza, aby się zalogować:</p>
+    {% endif %}
+    <div class="login-form">
+        <form action="{% url 'login' %}" method="post">
+            {{ form.as_p }}
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}" />
+            <p>
+                <input type="submit" value="Zaloguj się">
+            </p>
+        </form>
+    </div>
+{% endblock content %}

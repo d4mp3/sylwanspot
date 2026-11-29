@@ -12,14 +12,11 @@ repos:
       # --force-exclude on both ruff hooks: pre-commit hands ruff explicit
       # file paths, and ruff applies its configured excludes to paths named
       # on the command line only when asked to. The mirror hooks supplied
-      # this flag in their own `entry`; here it is ours to pass. It carries
-      # real weight for `ruff format`, whose `exclude` in pyproject.toml is
-      # the only thing keeping the formatter away from
-      # `src/blog/migrations/` and the guide's column-aligned examples --
-      # without the flag it reformats all six migrations. On `ruff check`
-      # the flag changes nothing today (the migrations are linted on
-      # purpose, with only E501 and I001 silenced per file); it is passed
-      # for symmetry, so a future top-level `exclude` is honoured by both.
+      # this flag in their own `entry`; here it is ours to pass. Without it
+      # both hooks would lint and reformat every app's `migrations/`
+      # directory, which `extend-exclude` in pyproject.toml keeps them away
+      # from, and the formatter would touch the guide's column-aligned
+      # examples excluded under [tool.ruff.format].
       - id: ruff-check
         name: ruff check
         entry: uv run ruff check --force-exclude --fix

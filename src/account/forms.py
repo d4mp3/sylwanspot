@@ -9,9 +9,7 @@ class LoginForm(forms.Form):
 
 class UserRegistrationForm(forms.ModelForm):
     password = forms.CharField(label="Hasło", widget=forms.PasswordInput)
-    password_confirm = forms.CharField(
-        label="Powtórz hasło", widget=forms.PasswordInput
-    )
+    password_confirm = forms.CharField(label="Powtórz hasło", widget=forms.PasswordInput)
 
     class Meta:
         model = get_user_model()

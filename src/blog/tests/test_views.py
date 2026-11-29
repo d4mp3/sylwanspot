@@ -46,9 +46,7 @@ class TestSearchView:
             (5, "Znaleziono 5 wyników"),
         ],
     )
-    def test_result_count_uses_the_correct_polish_form(
-        self, client, make_posts, count, expected
-    ):
+    def test_result_count_uses_the_correct_polish_form(self, client, make_posts, count, expected):
         # 1 -> "wynik", 2 -> "wyniki", 5 -> "wyników": the three cases the old
         # `{{ total|pluralize }}` could not express.
         make_posts(count)
@@ -82,8 +80,7 @@ class TestPostDetailCommentCount:
     @staticmethod
     def add_comments(post, count):
         Comment.objects.bulk_create(
-            Comment(post=post, name=f"Gość {n}", email="a@b.pl", body="Treść.")
-            for n in range(count)
+            Comment(post=post, name=f"Gość {n}", email="a@b.pl", body="Treść.") for n in range(count)
         )
 
     @pytest.mark.parametrize(

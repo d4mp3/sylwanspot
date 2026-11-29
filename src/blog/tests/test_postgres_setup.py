@@ -21,9 +21,7 @@ def scalar(sql, params=None):
 
 
 def test_configuration_exists():
-    assert (
-        scalar("SELECT cfgname FROM pg_ts_config WHERE cfgname = 'polish'") == "polish"
-    )
+    assert scalar("SELECT cfgname FROM pg_ts_config WHERE cfgname = 'polish'") == "polish"
 
 
 @pytest.mark.parametrize("form", ["kot", "koty", "kota", "kotem"])
@@ -31,18 +29,15 @@ def test_hunspell_normalises_polish_inflection(form):
     # Hunspell emits every base form it can justify for an ambiguous token, so
     # assert that 'kot' is reachable from each inflected form rather than
     # asserting an exact tsvector.
-    assert scalar(
-        "SELECT to_tsvector('polish', %s) @@ to_tsquery('polish', 'kot')", [form]
-    ), f"{form!r} should be indexed under the lexeme 'kot'"
+    assert scalar("SELECT to_tsvector('polish', %s) @@ to_tsquery('polish', 'kot')", [form]), (
+        f"{form!r} should be indexed under the lexeme 'kot'"
+    )
 
 
 def test_unknown_words_fall_through_to_simple():
     # Without `simple` as the terminal dictionary, technology names would be
     # dropped from the index entirely.
-    assert (
-        scalar("SELECT dictionary::text FROM ts_debug('polish', 'Kubernetes')")
-        == "simple"
-    )
+    assert scalar("SELECT dictionary::text FROM ts_debug('polish', 'Kubernetes')") == "simple"
 
 
 def test_stop_words_are_removed():

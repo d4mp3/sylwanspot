@@ -9,6 +9,7 @@ x-web: &web
     EMAIL_HOST_USER: 'damian.pszczola@gmail.com'
     EMAIL_HOST_PASSWORD: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'
     DEFAULT_FROM_EMAIL: 'SylwanBlog <damian.pszczola@gmail.com>'
+    EMAIL_BACKEND: 'django.core.mail.backends.console.EmailBackend'
     DJANGO_SETTINGS_MODULE: "sylwanspot.settings"
     POSTGRES_DB: "postgres"
     POSTGRES_USER: "postgres"
